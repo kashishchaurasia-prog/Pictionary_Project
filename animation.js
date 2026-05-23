@@ -7,7 +7,7 @@ let animationFrame;
 let isPlaying = false;
 let currentScene = 0;
 let sceneProgress = 0;
-const sceneDuration = 180; // frames per scene
+const sceneDuration = 45; // frames per scene (30 seconds total / 10 scenes * 60fps = ~18 frames, using 45 for 3 sec each)
 
 // Scene descriptions
 const sceneDescriptions = [
@@ -408,8 +408,8 @@ function drawScene3() {
 function drawScene4() {
     drawShelf();
     
-    if (sceneProgress < 90) {
-        const fallProgress = sceneProgress / 90;
+    if (sceneProgress < 30) {
+        const fallProgress = sceneProgress / 30;
         const vaseY = 180 + fallProgress * 300;
         const vaseRotation = fallProgress * Math.PI * 2;
         drawVase(250, vaseY, vaseRotation);
